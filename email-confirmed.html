@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmation – KhetConnect</title>
+<style>
+:root { --bg:#fff; --text:#1f2a24; --head:#17452D; --card:#EAF5EC; --bad:#B3261E; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121714; --text:#dce5df; --head:#8fd1a3; --card:#1d2b22; --bad:#f2a29c; } }
+body { background:var(--bg); color:var(--text); font-family:system-ui,Arial,sans-serif; line-height:1.6; margin:0; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; }
+.card { background:var(--card); border-radius:14px; padding:28px; max-width:420px; text-align:center; }
+h1 { color:var(--head); font-size:1.4em; margin-top:0; }
+.bad { color:var(--bad); }
+</style>
+</head>
+<body>
+<div class="card" id="box">
+  <h1 id="title">Email confirmed</h1>
+  <p id="msg">Thank you! Your email is confirmed. Please go back to the KhetConnect app and log in.</p>
+</div>
+<script>
+  // Supabase puts an error in the link if it has expired or was already used
+  if (location.hash.indexOf('error') !== -1) {
+    document.getElementById('title').textContent = 'This link cannot be used';
+    document.getElementById('title').className = 'bad';
+    document.getElementById('msg').textContent =
+      'The link has expired or was already used. Open the KhetConnect app and try to log in. ' +
+      'If it says the email is not confirmed, tap "Resend confirmation email".';
+  }
+</script>
+</body>
+</html>
